@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>See My Price | ZANMOVES</title>
+<meta name="description" content="See what your Zanzibar trip will cost with ZANMOVES Tours.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/600.css">
+<style>
+:root{--navy:#12356B;--ink:#1a1a1a;--mute:#737373;--line:#e8e8e8;--red:#c0341f}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:14px/1.45 Poppins,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,main{max-width:520px;margin:0 auto;padding-left:20px;padding-right:20px}
+header{padding-top:18px}header img{height:30px;display:block;margin:0 0 22px -4px}
+h1{margin:0;font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}header p{margin:6px 0 0;color:var(--mute)}
+main{padding-bottom:40px}
+.card{border-top:1px solid var(--line);padding:20px 0 0;margin-top:22px}
+h2{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}
+h3{font-size:13px;font-weight:600;margin:16px 0 4px}
+label{display:block}.q{display:block;font-size:14px;font-weight:600;margin:14px 0 2px}.help{font-size:12px;color:var(--mute);margin:0 0 4px}
+input{width:100%;font:inherit;color:var(--ink);background:#fff;border:0;border-bottom:1px solid #cfcfcf;border-radius:0;padding:7px 0}
+input:focus{outline:0;border-bottom:2px solid var(--navy)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pair>div{display:flex;flex-direction:column;min-width:0}.pair .help{flex:1}
+.chips{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;margin-top:2px}.chips.one{grid-template-columns:1fr}
+.chip{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;font-size:13px;line-height:1.35;color:var(--ink);background:none;border:0;padding:8px 0;cursor:pointer}
+.chip small{display:block;font-size:11px;color:var(--mute)}
+.chip::before{content:"";flex:0 0 15px;height:15px;margin-top:1px;border:1px solid #b5b5b5;border-radius:3px}
+.radio .chip::before{border-radius:50%}
+.chip.on{font-weight:600}.chip.on small{font-weight:400}
+.chip.on::before{content:"\2713";background:var(--navy);border-color:var(--navy);color:#fff;font-size:10px;line-height:13px;text-align:center}
+.radio .chip.on::before{content:"";box-shadow:inset 0 0 0 3px #fff}
+.btn{display:block;width:100%;font:inherit;font-weight:600;background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:4px;padding:13px;margin-top:24px;cursor:pointer}
+.btn.alt{background:none;color:var(--navy);border:0;padding:8px;margin-top:4px;text-decoration:underline;text-underline-offset:3px}
+.btn:focus-visible,.chip:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.err{color:var(--red);font-size:13px;margin:8px 0 0}
+.price h2{font-size:18px;text-transform:none;letter-spacing:0;color:var(--ink)}.price .big{font-size:44px;font-weight:600;color:var(--navy);line-height:1.15}
+.muted{color:var(--mute);font-size:13px}
+ul{margin:4px 0;padding-left:16px;font-size:13px}
+.hide{display:none}
+</style></head><body>
+<header><img alt="ZANMOVES Tours" src="data:image/png;base64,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"><h1>What will your Zanzibar trip cost?</h1><p>Fill in your details below, then tap <b>See my price</b>.</p></header>
+<main>
+<div class="card"><h2>Tell us about your trip</h2>
+<div class="pair"><div><label class="q" for="arr">When do you arrive?</label><input type="date" id="arr"></div><div><label class="q" for="dep">When do you leave?</label><input type="date" id="dep"></div></div>
+<div class="pair"><div><label class="q" for="ad">How many adults?</label><p class="help">12 years and older.</p><input type="number" id="ad" min="1" max="10" value="2"></div><div><label class="q" for="ch">How many children?</label><p class="help">Under 12. Enter 0 if none.</p><input type="number" id="ch" min="0" max="8" value="0"></div></div>
+<div id="agesbox" class="hide"><label class="q" for="ages">How old are the children?</label><p class="help">For example: 3, 7</p><input id="ages" inputmode="numeric"></div>
+</div>
+<div class="card"><h2>Your hotel</h2>
+<div class="q">Where would you like to stay?</div><p class="help">Not sure? Keep Anywhere.</p><div class="chips radio" id="areas"></div>
+<div class="q">What type of hotel would you like?</div><p class="help">Starting price per room per night. We choose the hotel and confirm it with you.</p><div class="chips radio" id="types"></div></div>
+<div class="card"><h2>Tours and excursions</h2>
+<div class="q" style="margin-top:0">Which tours interest you?</div><p class="help">Choose all that apply, or none.</p><div class="chips" id="tours"></div>
+<div id="waterbox" class="hide"><div class="q">Which water sports?</div><p class="help">Choose all that apply.</p><div class="chips" id="water"></div></div></div>
+<div class="card"><h2>Airport transfers</h2>
+<div class="q" style="margin-top:0">Do you need a private car to or from the airport?</div><div class="chips radio one" id="xfer" style="margin-top:6px"></div></div>
+<button class="btn" id="go">See my price</button><input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><p class="err" id="err" role="alert"></p>
+<div id="result" class="hide" style="margin-top:12px"></div>
+</main>
+<script>
+const API="https://script.google.com/macros/s/AKfycbz49pLQz61JhfcdAE67CNPDmj3asbgXJqhiRmB1tq4gluLfmIODKXfQe1oAfz0Xuqrdsw/exec";
+const $=id=>document.getElementById(id);
+const AREAS={'Anywhere':null,'Stone Town':['Stone Town'],'Nungwi and Kendwa':['Nungwi','Kendwa'],'East coast':['Matemwe','Pwani Mchangani','Pongwe','Kiwengwa','Uroa','Marumbi'],'South east':['Michamvi','Paje','Jambiani'],'South':['Fumba','Kizimkazi']};
+const TYPES=['Suggest one for me','5 Star','4 Star','3 Star','Boutique','Villas & Apartments'];
+const TOURLIST=['Stone Town tour','Prison Island','Nakupenda Sandbank','Mnemba snorkelling (dolphin tour)','Safari Blue','Spice farm','Jozani Forest','Salaam Cave','Nungwi turtles','Horse riding on the beach','Water sports (jet ski, jet car, kayak)','Sunset cruise'];
+const S={area:'Anywhere',type:'Suggest one for me',tours:new Set(),water:new Set(),xfer:'both',pick:null};
+function trip(){
+  const a=$('arr').value,d=$('dep').value,adults=+$('ad').value||0,children=+$('ch').value||0;
+  const kids=($('ages').value.match(/\d+/g)||[]).map(Number);
+  const nights=a&&d?Math.round((Date.parse(d)-Date.parse(a))/864e5):0;
+  const payers=adults+kids.slice(0,children).filter(k=>k>=4).length;
+  return {a,d,adults,children,kids,nights,payers:payers||adults};
+}
+const XFER={both:['Yes, both ways','Airport to hotel, and hotel back to the airport'],in:['One way: airport to my hotel','When you arrive'],out:['One way: my hotel to the airport','When you leave'],none:['No, thank you','I will arrange my own transport']};
+const XINC={both:'Private airport transfers, both ways',in:'Private transfer from the airport to your hotel',out:'Private transfer from your hotel to the airport'};
+function chips(box,items,isOn,click,sub,label){$(box).innerHTML='';items.forEach(n=>{const b=document.createElement('button');b.type='button';b.className='chip'+(isOn(n)?' on':'');b.setAttribute('aria-pressed',isOn(n));const w=document.createElement('span');w.textContent=label?label(n):n;b.appendChild(w);const s=sub&&sub(n);if(s){const m=document.createElement('small');m.textContent=s;w.appendChild(m)}b.onclick=()=>{click(n);draw()};$(box).appendChild(b)})}
+function draw(){
+  $('agesbox').className=+$('ch').value?'':'hide';
+  chips('areas',Object.keys(AREAS),n=>S.area===n,n=>{S.area=n;S.pick=null});
+  chips('types',TYPES,n=>S.type===n,n=>{S.type=n;S.pick=null},n=>FROM[n]||'');
+  chips('tours',TOURLIST,n=>S.tours.has(n),n=>S.tours.has(n)?S.tours.delete(n):S.tours.add(n));
+  $('waterbox').className=S.tours.has(TOURLIST[10])?'':'hide';
+  chips('water',['Jet ski','Jet car','Kayak'],n=>S.water.has(n),n=>S.water.has(n)?S.water.delete(n):S.water.add(n));
+  chips('xfer',Object.keys(XFER),n=>S.xfer===n,n=>S.xfer=n,n=>XFER[n][1],n=>XFER[n][0]);
+}
+let FROM={}, timer, seq=0, fseq=0;
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function query(extra){
+  return Object.assign({arr:$('arr').value,dep:$('dep').value,ad:$('ad').value,ch:$('ch').value,ages:$('ages').value,
+    area:S.area,type:S.type,tours:[...S.tours],water:[...S.water],xfer:S.xfer},extra);
+}
+function call(data){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(r=>r.json())}
+const OFFLINE='We could not reach our price desk. Please try again, or write to info@zanmoves.com.';
+function loadFrom(){
+  const n=++fseq;
+  call(query({action:'from'})).then(r=>{if(n===fseq&&r.from){FROM=r.from;draw()}}).catch(()=>{});
+}
+function list(items){return items.length?`<ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+function show(o,scroll){
+  const R=$('result');let html='';
+  if(o.adult){
+    html+=`<div class="card price"><div class="muted">All of this is yours for</div><div class="big">${money(o.adult)}</div><div class="muted">per adult for ${o.nights} ${o.nights===1?'night':'nights'}</div>`+
+      (o.half?`<div>Child aged 4 to 11: <b>${money(o.half)}</b></div>`:'')+(o.under4?'<div>Children under 4: <b>free on tours</b></div>':'')+
+      (o.total?`<div>Total for your party: <b>${money(o.total)}</b></div>`:'')+'</div>';
+  } else html+=`<div class="card price"><h2>Request a quote for your stay</h2><div class="muted">${esc(o.quoteOnly||'')}</div></div>`;
+  html+='<div class="card">'+(o.inc.length?'<h3 style="margin-top:0">Included</h3>'+list(o.inc):'')+
+    (o.later.length?'<h3>Quoted separately</h3>'+list(o.later):'')+'<h3>Not included</h3>'+list(o.no)+`<p class="muted">${esc(o.note)}</p></div>`+
+    '<button class="btn" data-a="book">Request to book this trip</button><button class="btn alt" data-a="adjust">Adjust my trip</button><button class="btn alt" data-a="save">Save for later</button><div id="form"></div>';
+  R.innerHTML=html;R.className='';
+  R.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
+    if(b.dataset.a==='adjust'){$('tours').scrollIntoView({behavior:'smooth',block:'center'});return}
+    const kind=b.dataset.a,book=kind==='book';
+    $('form').innerHTML=`<div class="card" style="margin-top:12px"><h2>${book?'Request to book':'Save this trip'}</h2><label for="n">Full name</label><input id="n" autocomplete="name"><label for="em">Email</label><input id="em" type="email" autocomplete="email"><label for="wa">WhatsApp number</label><input id="wa" type="tel" autocomplete="tel"><button class="btn" id="send">${book?'Send my request':'Save my trip'}</button><p class="err" id="fm" role="alert"></p></div>`;
+    $('send').onclick=()=>{
+      const name=$('n').value.trim(),email=$('em').value.trim();
+      if(!name||!/.+@.+\..+/.test(email)){$('fm').textContent='Please add your name and email.';return}
+      $('send').disabled=true;$('send').textContent='Sending...';$('fm').textContent='';
+      const retry=msg=>{$('fm').textContent=msg;$('send').disabled=false;$('send').textContent=book?'Send my request':'Save my trip'};
+      call(query({action:kind,name,email,wa:$('wa').value,website:$('website').value})).then(r=>{
+        if(!r.ok)return retry(r.error||OFFLINE);
+        $('form').innerHTML=`<div class="card" style="margin-top:12px"><h2>Thank you</h2><p>${book?'We have your request. We will check availability and write to you to confirm your booking.':'Your trip is saved with us. Write to info@zanmoves.com whenever you are ready.'}</p></div>`;
+      }).catch(()=>retry(OFFLINE));
+    };
+    $('form').scrollIntoView({behavior:'smooth'});
+  });
+  if(scroll)R.scrollIntoView({behavior:'smooth'});
+}
+function result(scroll){
+  const n=++seq,go=$('go');$('err').textContent='';$('result').className='hide';
+  go.disabled=true;go.textContent='Working out your price...';
+  const done=()=>{go.disabled=false;go.textContent='See my price'};
+  call(query({action:'price'})).then(o=>{
+    if(n!==seq)return;done();
+    if(o.error){$('err').textContent=o.error;return}
+    show(o,scroll);
+  }).catch(()=>{if(n!==seq)return;done();$('err').textContent=OFFLINE});
+}
+$('go').onclick=()=>result(true);
+function changed(e){
+  if(e.target.closest('#result'))return;
+  seq++;$('result').className='hide';$('go').disabled=false;$('go').textContent='See my price';
+  clearTimeout(timer);timer=setTimeout(loadFrom,700);
+}
+document.querySelector('main').addEventListener('input',changed);
+document.querySelector('main').addEventListener('click',e=>{if(e.target.closest('.chip'))setTimeout(()=>changed({target:$('go')}),0)});
+draw();loadFrom();
+
+</script></body></html>
